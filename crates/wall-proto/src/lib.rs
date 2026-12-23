@@ -2,6 +2,7 @@ mod activity;
 pub use activity::{ACTIVITY_PARAM, ActivitiesResult, Activity, apply_fields};
 mod app_themes;
 pub use app_themes::{AppThemeRefresh, AppThemeSet, AppThemeStatus, AppThemesResult};
+#[cfg(unix)]
 pub mod client;
 mod download;
 pub mod drawing;

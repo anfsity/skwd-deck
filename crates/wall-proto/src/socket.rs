@@ -2,8 +2,20 @@ use std::env;
 use std::path::PathBuf;
 
 pub fn socket_path() -> PathBuf {
-    let runtime_dir = env::var("XDG_RUNTIME_DIR").unwrap_or_else(|_| "/tmp".into());
-    PathBuf::from(runtime_dir).join("skwd-wall-v2").join("wall.sock")
+    let runtime_dir = env::var("XDG_RUNTIME_DIR").map_or_else(
+        |_| {
+            #[cfg(unix)]
+            {
+                PathBuf::from("/tmp")
+            }
+            #[cfg(not(unix))]
+            {
+                env::temp_dir()
+            }
+        },
+        PathBuf::from,
+    );
+    runtime_dir.join("skwd-wall-v2").join("wall.sock")
 }
 
 pub fn resolve_socket() -> PathBuf {

@@ -1,5 +1,7 @@
+#[cfg(target_os = "linux")]
 use std::time::Duration;
 
+#[cfg(target_os = "linux")]
 const IO_TIMEOUT: Duration = Duration::from_secs(2);
 
 #[cfg(target_os = "linux")]
