@@ -38,20 +38,16 @@ impl Log for Logger {
 }
 
 fn local_timestamp(secs: i64, millis: u32) -> String {
-    unsafe {
-        let mut tm: libc::tm = std::mem::zeroed();
-        let time = secs as libc::time_t;
-        libc::localtime_r(&time, &mut tm);
-        format!(
-            "{:04}-{:02}-{:02} {:02}:{:02}:{:02}.{millis:03}",
-            tm.tm_year + 1900,
-            tm.tm_mon + 1,
-            tm.tm_mday,
-            tm.tm_hour,
-            tm.tm_min,
-            tm.tm_sec,
-        )
-    }
+    let tm = crate::local_time(secs);
+    format!(
+        "{:04}-{:02}-{:02} {:02}:{:02}:{:02}.{millis:03}",
+        tm.tm_year + 1900,
+        tm.tm_mon + 1,
+        tm.tm_mday,
+        tm.tm_hour,
+        tm.tm_min,
+        tm.tm_sec,
+    )
 }
 
 fn level_tag(level: Level) -> &'static str {
