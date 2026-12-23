@@ -290,7 +290,7 @@ fn wallpaper_dir_from(
     home: &std::path::Path,
     pictures: Option<std::path::PathBuf>,
 ) -> std::path::PathBuf {
-    let previous = home.join("Pictures/Wallpapers");
+    let previous = home.join("Pictures").join("Wallpapers");
     if previous.is_dir() {
         return previous;
     }
