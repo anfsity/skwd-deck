@@ -290,6 +290,7 @@ fn source_apply_button_is_optional_and_requires_a_boolean() {
         crate::keys::sources::STEAM_SHOW_APPLY_BUTTON,
         crate::keys::sources::UNSPLASH_SHOW_APPLY_BUTTON,
         crate::keys::sources::PEXELS_SHOW_APPLY_BUTTON,
+        crate::keys::sources::PIXIV_SHOW_APPLY_BUTTON,
         crate::keys::sources::YOUTUBE_SHOW_APPLY_BUTTON,
     ] {
         assert_eq!(read_boolean(&json!({}), path), Some(false));
@@ -317,6 +318,7 @@ fn picker_keybindings_and_hidden_visibility_are_typed() {
         keybind::SORT_PREV,
         keybind::SOURCE_BING,
         keybind::SOURCE_PEXELS,
+        keybind::SOURCE_PIXIV,
         keybind::SOURCE_STEAM,
         keybind::SOURCE_UNSPLASH,
         keybind::SOURCE_WALLHAVEN,

@@ -9,6 +9,7 @@ pub enum Provider {
     Pexels,
     Youtube,
     Bing,
+    Pixiv,
 }
 
 impl Provider {
@@ -20,6 +21,7 @@ impl Provider {
             Self::Pexels => "pexels",
             Self::Youtube => "youtube",
             Self::Bing => "bing",
+            Self::Pixiv => "pixiv",
         }
     }
 
@@ -31,6 +33,7 @@ impl Provider {
             "pexels" => Some(Self::Pexels),
             "youtube" => Some(Self::Youtube),
             "bing" => Some(Self::Bing),
+            "pixiv" => Some(Self::Pixiv),
             _ => None,
         }
     }
@@ -69,7 +72,7 @@ pub struct SourceSpec {
     pub searchable: bool,
 }
 
-pub const SOURCES: [SourceSpec; 6] = [
+pub const SOURCES: [SourceSpec; 7] = [
     SourceSpec {
         provider: Provider::Wallhaven,
         key: "wallhaven",
@@ -117,6 +120,14 @@ pub const SOURCES: [SourceSpec; 6] = [
         media: Media::Image,
         transport: Transport::Generic,
         searchable: false,
+    },
+    SourceSpec {
+        provider: Provider::Pixiv,
+        key: "pixiv",
+        label: "Pixiv",
+        media: Media::Image,
+        transport: Transport::Generic,
+        searchable: true,
     },
 ];
 

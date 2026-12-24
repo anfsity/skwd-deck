@@ -617,12 +617,15 @@ pub mod keys {
         pub const STEAM_SHOW_APPLY_BUTTON: &str = "sources.steam.showApplyButton";
         pub const UNSPLASH_SHOW_APPLY_BUTTON: &str = "sources.unsplash.showApplyButton";
         pub const PEXELS_SHOW_APPLY_BUTTON: &str = "sources.pexels.showApplyButton";
+        pub const PIXIV_SHOW_APPLY_BUTTON: &str = "sources.pixiv.showApplyButton";
         pub const YOUTUBE_SHOW_APPLY_BUTTON: &str = "sources.youtube.showApplyButton";
         pub const YOUTUBE_MAX_HEIGHT: &str = "sources.youtube.maxHeight";
         pub const BING_ENABLED: &str = "sources.bing.enabled";
         pub const BING_MARKET: &str = "sources.bing.market";
         pub const PEXELS_API_KEY: &str = "sources.pexels.apiKey";
         pub const PEXELS_ENABLED: &str = "sources.pexels.enabled";
+        pub const PIXIV_ENABLED: &str = "sources.pixiv.enabled";
+        pub const PIXIV_REFRESH_TOKEN: &str = "sources.pixiv.refreshToken";
         pub const UNSPLASH_ACCESS_KEY: &str = "sources.unsplash.accessKey";
         pub const UNSPLASH_ENABLED: &str = "sources.unsplash.enabled";
         pub const YOUTUBE_ENABLED: &str = "sources.youtube.enabled";
@@ -788,6 +791,7 @@ pub mod keys {
         pub const SORT_PREV: &str = "keys.sortPrev";
         pub const SOURCE_BING: &str = "keys.sourceBing";
         pub const SOURCE_PEXELS: &str = "keys.sourcePexels";
+        pub const SOURCE_PIXIV: &str = "keys.sourcePixiv";
         pub const SOURCE_STEAM: &str = "keys.sourceSteam";
         pub const SOURCE_UNSPLASH: &str = "keys.sourceUnsplash";
         pub const SOURCE_WALLHAVEN: &str = "keys.sourceWallhaven";

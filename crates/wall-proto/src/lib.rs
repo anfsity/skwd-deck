@@ -14,6 +14,7 @@ mod lockscreen;
 pub mod net;
 mod output_status;
 pub mod picker_control;
+pub mod pixiv;
 mod playlist;
 pub mod playlist_source;
 mod redaction;

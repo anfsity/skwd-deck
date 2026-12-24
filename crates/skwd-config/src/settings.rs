@@ -203,6 +203,10 @@ pub fn pexels_api_key(root: &Value) -> String {
     str_at(root, crate::keys::sources::PEXELS_API_KEY, "")
 }
 
+pub fn pixiv_refresh_token(root: &Value) -> String {
+    str_at(root, crate::keys::sources::PIXIV_REFRESH_TOKEN, "")
+}
+
 fn legacy_theme_backend(root: &Value) -> String {
     let backend = str_at(root, crate::keys::theme::BACKEND, "");
     if !backend.is_empty() {

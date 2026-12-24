@@ -143,6 +143,7 @@ fn source_settings_defaults() {
     assert!(!steam_enabled(&json!({"features": {"steam": false}})));
     assert_eq!(unsplash_access_key(&json!({})), "");
     assert_eq!(pexels_api_key(&json!({"sources": {"pexels": {"apiKey": "k"}}})), "k");
+    assert_eq!(pixiv_refresh_token(&json!({"sources": {"pixiv": {"refreshToken": "rt"}}})), "rt");
     assert_eq!(locale(&json!({"general": {"locale": "sv"}})), "sv");
 }
 

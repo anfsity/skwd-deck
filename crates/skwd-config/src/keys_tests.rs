@@ -511,6 +511,9 @@ fn wire_strings_pinned() {
     assert_eq!(keys::sources::BING_MARKET, "sources.bing.market");
     assert_eq!(keys::sources::PEXELS_API_KEY, "sources.pexels.apiKey");
     assert_eq!(keys::sources::PEXELS_ENABLED, "sources.pexels.enabled");
+    assert_eq!(keys::sources::PIXIV_ENABLED, "sources.pixiv.enabled");
+    assert_eq!(keys::sources::PIXIV_REFRESH_TOKEN, "sources.pixiv.refreshToken");
+    assert_eq!(keys::sources::PIXIV_SHOW_APPLY_BUTTON, "sources.pixiv.showApplyButton");
     assert_eq!(keys::sources::UNSPLASH_ACCESS_KEY, "sources.unsplash.accessKey");
     assert_eq!(keys::sources::UNSPLASH_ENABLED, "sources.unsplash.enabled");
     assert_eq!(keys::sources::YOUTUBE_ENABLED, "sources.youtube.enabled");
@@ -609,6 +612,7 @@ fn wire_strings_pinned() {
     assert_eq!(keys::keybind::SORT_PREV, "keys.sortPrev");
     assert_eq!(keys::keybind::SOURCE_BING, "keys.sourceBing");
     assert_eq!(keys::keybind::SOURCE_PEXELS, "keys.sourcePexels");
+    assert_eq!(keys::keybind::SOURCE_PIXIV, "keys.sourcePixiv");
     assert_eq!(keys::keybind::SOURCE_STEAM, "keys.sourceSteam");
     assert_eq!(keys::keybind::SOURCE_UNSPLASH, "keys.sourceUnsplash");
     assert_eq!(keys::keybind::SOURCE_WALLHAVEN, "keys.sourceWallhaven");
