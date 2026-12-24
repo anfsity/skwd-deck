@@ -86,7 +86,7 @@ impl LibraryProfile {
                     .iter()
                     .filter(|path| !path.trim().is_empty())
                     .map(|path| PathBuf::from(crate::resolve(path)))
-                    .filter(|path| path.is_absolute())
+                    .filter(|path| path.has_root())
                     .filter_map(|path| crate::resolve_folder(&path))
                     .map(|path| (path, state)),
             );

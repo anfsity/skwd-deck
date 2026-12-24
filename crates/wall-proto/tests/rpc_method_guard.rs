@@ -106,7 +106,8 @@ fn production_sources() -> Vec<(String, String)> {
         let mut files = Vec::new();
         rust_files(&path.join("src"), &mut files);
         for file in files {
-            let relative = file.strip_prefix(&crates).unwrap_or(&file).display().to_string();
+            let relative =
+                file.strip_prefix(&crates).unwrap_or(&file).display().to_string().replace('\\', "/");
             let source = fs::read_to_string(&file)
                 .unwrap_or_else(|error| panic!("read {relative}: {error}"));
             sources.push((relative, source));

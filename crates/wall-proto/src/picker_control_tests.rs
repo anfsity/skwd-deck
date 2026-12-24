@@ -1,5 +1,6 @@
 #![cfg(test)]
 
+#[cfg(target_os = "linux")]
 use super::*;
 
 #[cfg(target_os = "linux")]

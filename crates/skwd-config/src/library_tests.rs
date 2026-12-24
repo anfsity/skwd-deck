@@ -37,12 +37,17 @@ fn exclusion_array_contract() {
 
 #[test]
 fn source_array_contract() {
+    let resolved = |p: &str| resolve_folder(Path::new(p)).unwrap().to_string_lossy().into_owned();
     let mut root = json!({"paths":{"wallpaper":"/walls","videoWallpaper":"/videos"}});
-    assert_eq!(library_folders(&root), ["/walls", "/videos"]);
+    assert_eq!(library_folders(&root), [resolved("/walls"), resolved("/videos")]);
     root["library"] = json!({"folders":[]});
     assert!(library_folders(&root).is_empty());
     root["library"]["folders"] = json!(["/new", "/new/", "", 42, "~/art"]);
-    assert_eq!(library_folders(&root), ["/new".to_string(), format!("{}/art", crate::home())]);
+    let art = resolve_folder(&PathBuf::from(crate::home()).join("art"))
+        .unwrap()
+        .to_string_lossy()
+        .into_owned();
+    assert_eq!(library_folders(&root), [resolved("/new"), art]);
     assert_eq!(crate::schema::setting::library::FOLDERS.path(), "library.folders");
     assert_eq!(crate::schema::value_kind("library.folders"), Some(crate::schema::ValueKind::Array));
 }
@@ -50,8 +55,12 @@ fn source_array_contract() {
 #[test]
 fn many_source_folders() {
     let folders: Vec<String> = (0..300).map(|index| format!("/library/{index}")).collect();
+    let expected: Vec<String> = folders
+        .iter()
+        .map(|folder| resolve_folder(Path::new(folder)).unwrap().to_string_lossy().into_owned())
+        .collect();
     let root = json!({"library":{"folders":folders,"excludedFolders":["private"]}});
-    assert_eq!(library_folders(&root), folders);
+    assert_eq!(library_folders(&root), expected);
     let policy = LibraryPolicy::new(&root);
     assert!(policy.contains(Path::new("/library/299/a.png")));
     assert!(!policy.contains(Path::new("/library/300/a.png")));

@@ -21,7 +21,10 @@ use serde_json::json;
 #[test]
 fn wall_directory_fallbacks() {
     let value = json!({"paths": {"wallpaper": "~/walls", "videoWallpaper": ""}});
-    assert_eq!(wallpaper_dir(&value), format!("{}/walls", crate::home()));
+    assert_eq!(
+        wallpaper_dir(&value),
+        std::path::PathBuf::from(crate::home()).join("walls").to_string_lossy()
+    );
     assert_eq!(video_dir(&value), wallpaper_dir(&value));
     assert_eq!(wallpaper_dir(&json!({})), default_wallpaper_dir());
     assert_eq!(cache_dir_of(&json!({"paths": {"cache": "/x/c"}})), "/x/c");
