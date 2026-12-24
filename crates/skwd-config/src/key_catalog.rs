@@ -813,6 +813,10 @@ pub mod keys {
         pub const IMAGE_TRASH_DAYS: &str = "performance.imageTrashDays";
         pub const MAX_THUMB_JOBS: &str = "performance.maxThumbJobs";
     }
+    pub mod windows {
+        pub const HOTKEY: &str = "windows.hotkey";
+        pub const WALLPAPER_ENGINE_EXE: &str = "windows.wallpaperEngineExe";
+    }
 }
 
 #[cfg(test)]

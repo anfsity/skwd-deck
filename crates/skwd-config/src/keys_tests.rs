@@ -636,6 +636,8 @@ fn wire_strings_pinned() {
     assert_eq!(keys::performance::IMAGE_OPTIMIZE_RESOLUTION, "performance.imageOptimizeResolution");
     assert_eq!(keys::performance::IMAGE_TRASH_DAYS, "performance.imageTrashDays");
     assert_eq!(keys::performance::MAX_THUMB_JOBS, "performance.maxThumbJobs");
+    assert_eq!(keys::windows::HOTKEY, "windows.hotkey");
+    assert_eq!(keys::windows::WALLPAPER_ENGINE_EXE, "windows.wallpaperEngineExe");
 }
 
 #[test]

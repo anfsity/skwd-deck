@@ -1180,6 +1180,8 @@ const STATIC_SPECS: &[SettingSpec] = &[
     SettingSpec::array(crate::keys::theme::STUDIO_SAVED),
     SettingSpec::array(crate::keys::workspace::WALLPAPERS),
     SettingSpec::text(crate::keys::selector::PRESET_DRAFT_NAME, ""),
+    SettingSpec::text(crate::keys::windows::HOTKEY, "ctrl+win+t"),
+    SettingSpec::text(crate::keys::windows::WALLPAPER_ENGINE_EXE, ""),
 ];
 
 pub fn all() -> &'static [SettingSpec] {

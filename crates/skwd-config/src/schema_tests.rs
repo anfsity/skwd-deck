@@ -523,3 +523,20 @@ fn studio_tuning_is_bounded() {
     assert_eq!(text_default(crate::keys::theme::STUDIO_METHOD), Some("tonal"));
     assert_eq!(text_default(crate::keys::theme::STUDIO_MODE), Some(""));
 }
+
+#[test]
+fn windows_keys_have_text_defaults() {
+    assert_eq!(text_default(crate::keys::windows::HOTKEY), Some("ctrl+win+t"));
+    assert_eq!(text_default(crate::keys::windows::WALLPAPER_ENGINE_EXE), Some(""));
+    assert_eq!(
+        normalize_value(crate::keys::windows::HOTKEY, &json!("alt+space")),
+        Some(json!("alt+space"))
+    );
+    assert_eq!(
+        normalize_value(
+            crate::keys::windows::WALLPAPER_ENGINE_EXE,
+            &json!(r"D:\Steam\wallpaper64.exe")
+        ),
+        Some(json!(r"D:\Steam\wallpaper64.exe"))
+    );
+}
